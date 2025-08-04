@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistem Manajemen Aset Kino</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #004c97;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+    }
+    header img {
+      height: 50px;
+      margin-right: 15px;
+    }
+    nav {
+      background-color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      gap: 15px;
+    }
+    nav a {
+      color: #004c97;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .container {
+      padding: 20px;
+    }
+    .tab {
+      display: none;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .active {
+      display: block;
+    }
+    h2 {
+      color: #004c97;
+    }
+    form input, form select, form button {
+      padding: 8px;
+      margin: 5px 10px 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    form button {
+      background-color: #004c97;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+    }
+    th {
+      background-color: #e9f1fd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://www.kino.co.id/assets/images/logo.png" alt="Logo Kino">
+  <h2>Sistem Manajemen Aset - PT Kino Indonesia Tbk</h2>
+</header>
+
+<nav>
+  <a onclick="showTab('movement')">Asset Movement</a>
+  <a onclick="showTab('transfer')">Asset Transfer</a>
+  <a onclick="showTab('browser')">Dokumen Asset</a>
+  <a onclick="showTab('transferBrowser')">Transfer Asset</a>
+  <a onclick="showTab('hilang')">Berita Acara Hilang</a>
+  <a onclick="showTab('rusak')">Berita Acara Rusak</a>
+  <a onclick="showTab('fifo')">Stok FIFO</a>
+</nav>
+
+<div class="container">
+
+  <div id="movement" class="tab active">
+    <h2>Create Asset Movement</h2>
+    <form onsubmit="addRow(event, 'movementTable')">
+      <input type="text" placeholder="Asset ID" required>
+      <input type="text" placeholder="From Location" required>
+      <input type="text" placeholder="To Location" required>
+      <input type="date" required>
+      <button type="submit">Submit</button>
+    </form>
+    <table id="movementTable">
+      <tr><th>Asset ID</th><th>From</th><th>To</th><th>Date</th></tr>
+    </table>
+  </div>
+
+  <div id="transfer" class="tab">
+    <h2>Create Asset Transfer</h2>
+    <form onsubmit="addRow(event, 'transferTable')">
+      <input type="text" placeholder="Asset ID" required>
+      <input type="text" placeholder="From Dept" required>
+      <input type="text" placeholder="To Dept" required>
+      <input type="date" required>
+      <button type="submit">Submit</button>
+    </form>
+    <table id="transferTable">
+      <tr><th>Asset ID</th><th>From</th><th>To</th><th>Date</th></tr>
+    </table>
+  </div>
+
+  <div id="browser" class="tab">
+    <h2>Browser Dokumen Asset</h2>
+    <table>
+      <tr><th>ID</th><th>Nama</th><th>Kategori</th><th>Lokasi</th></tr>
+      <tr><td>A001</td><td>Laptop Lenovo</td><td>Elektronik</td><td>Jakarta</td></tr>
+      <tr><td>A002</td><td>Monitor LG</td><td>Elektronik</td><td>Bandung</td></tr>
+    </table>
+  </div>
+
+  <div id="transferBrowser" class="tab">
+    <h2>Browser Asset Transfer</h2>
+    <table>
+      <tr><th>ID Transfer</th><th>Asset ID</th><th>From</th><th>To</th><th>Date</th></tr>
+      <tr><td>T001</td><td>A001</td><td>Jakarta</td><td>Surabaya</td><td>2025-08-01</td></tr>
+      <tr><td>T002</td><td>A002</td><td>Bandung</td><td>Jakarta</td><td>2025-08-02</td></tr>
+    </table>
+  </div>
+
+  <div id="hilang" class="tab">
+    <h2>Berita Acara Aset Hilang</h2>
+    <form onsubmit="addRowWithImage(event, 'hilangTable')">
+      <input type="text" placeholder="Asset ID" required>
+      <input type="text" placeholder="Nama Aset" required>
+      <input type="date" required>
+      <input type="text" placeholder="Lokasi Terakhir" required>
+      <input type="file" accept="image/*">
+      <button type="submit">Lapor</button>
+    </form>
+    <button onclick="window.print()">🖨️ Cetak</button>
+    <table id="hilangTable">
+      <tr><th>Asset ID</th><th>Nama</th><th>Tanggal</th><th>Lokasi Terakhir</th><th>Bukti</th></tr>
+    </table>
+  </div>
+
+  <div id="rusak" class="tab">
+    <h2>Berita Acara Aset Rusak</h2>
+    <form onsubmit="addRowWithImage(event, 'rusakTable')">
+      <input type="text" placeholder="Asset ID" required>
+      <input type="text" placeholder="Nama Aset" required>
+      <input type="date" required>
+      <input type="text" placeholder="Keterangan Kerusakan" required>
+      <input type="file" accept="image/*">
+      <button type="submit">Lapor</button>
+    </form>
+    <button onclick="window.print()">🖨️ Cetak</button>
+    <table id="rusakTable">
+      <tr><th>Asset ID</th><th>Nama</th><th>Tanggal Rusak</th><th>Keterangan</th><th>Bukti</th></tr>
+    </table>
+  </div>
+
+  <div id="fifo" class="tab">
+    <h2>Stok FIFO</h2>
+    <table id="fifoTable">
+      <tr><th>Asset ID</th><th>Nama</th><th>Tanggal Masuk</th><th>Status</th></tr>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function addRow(event, tableId) {
+    event.preventDefault();
+    const inputs = event.target.querySelectorAll('input');
+    const table = document.getElementById(tableId);
+    const row = table.insertRow();
+    inputs.forEach((input, i) => {
+      if (input.type !== 'file') {
+        const cell = row.insertCell();
+        cell.textContent = input.value;
+        input.value = '';
+      }
+    });
+  }
+
+  function addRowWithImage(event, tableId) {
+    event.preventDefault();
+    const form = event.target;
+    const inputs = form.querySelectorAll('input');
+    const fileInput = form.querySelector('input[type="file"]');
+    const table = document.getElementById(tableId);
+    const row = table.insertRow();
+    for (let i = 0; i < inputs.length - 1; i++) {
+      const cell = row.insertCell();
+      cell.textContent = inputs[i].value;
+      inputs[i].value = '';
+    }
+    const cell = row.insertCell();
+    if (fileInput.files.length > 0) {
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(fileInput.files[0]);
+      img.width = 100;
+      cell.appendChild(img);
+    } else {
+      cell.textContent = 'Tidak ada bukti';
+    }
+    fileInput.value = '';
+  }
+
+  const fifoData = [
+    {id: 'A005', nama: 'Switch TP-Link', masuk: '2025-08-01', status: 'Tersedia'},
+    {id: 'A003', nama: 'Mouse Logitech', masuk: '2025-07-01', status: 'Tersedia'},
+    {id: 'A004', nama: 'Keyboard Logitech', masuk: '2025-07-10', status: 'Tersedia'}
+  ];
+  fifoData.sort((a, b) => new Date(a.masuk) - new Date(b.masuk));
+  const fifoTable = document.getElementById('fifoTable');
+  fifoData.forEach(item => {
+    const row = fifoTable.insertRow();
+    row.innerHTML = `<td>${item.id}</td><td>${item.nama}</td><td>${item.masuk}</td><td>${item.status}</td>`;
+  });
+</script>
+
+</body>
+</html>
